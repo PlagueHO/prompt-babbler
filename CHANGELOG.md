@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Regenerate the root lockfile for Markdown tooling only. Remove stale frontend and documentation dependency graphs.
 - Override vulnerable Markdown tooling dependencies with KaTeX 0.18.2 and RE2JS 2.8.7.
 - Upgrade the Aspire AppHost SDK, Cosmos DB hosting integration, and testing package to 13.6.0 so `RunAsEmulator` selects the vNext emulator.
+- Update Aspire hosting packages to 13.6.5 to address dashboard and hosting security advisories, and update required dependency pins.
 
 ## [1.7.2] - 2026-06-06
 
