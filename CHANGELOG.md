@@ -9,12 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Migrate the AppHost to explicit hosting packages and path-based .NET resources. Use explicit backend rebuilds because the new resource model does not support watch mode yet.
 - Align Dependabot with the `dependabot-monthly-v1` maintenance policy.
 - Use `RunAsEmulator` for the Cosmos DB vNext emulator in the AppHost and vector-container integration tests.
 - Require agents to update changelog entries and related documentation.
 
 ### Dependencies
 
+- Update Aspire to 17.0.2 and Foundry hosting to the matching preview package. Update the Cosmos DB client-options callback for Aspire 17.
 - Remove the installed `shadcn` CLI and its unpatched `deepmerge` dependency. Keep the existing UI components.
 - Align Vitest and its coverage package at 4.1.12, and override vulnerable `minimatch` versions with 11.0.1.
 - Upgrade the documentation site to pinned VitePress 2.0.0-alpha.21 to replace vulnerable Vite 5 dependencies. This is a prerelease.
