@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Override vulnerable Markdown tooling dependencies with KaTeX 0.18.2 and RE2JS 2.8.7.
 - Upgrade the Aspire AppHost SDK, Cosmos DB hosting integration, and testing package to 13.6.0 so `RunAsEmulator` selects the vNext emulator.
 - Update the Aspire AppHost SDK and hosting packages to 13.6.5. Pin Microsoft.AspNetCore.DataProtection and Microsoft.Bcl.Cryptography to 10.0.16 to address security advisories.
+- Upgrade Microsoft.Extensions.Caching.Memory and Microsoft.Extensions.DependencyInjection.Abstractions to 11.0.0.
 
 ## [1.7.2] - 2026-06-06
 
