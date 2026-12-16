@@ -20,19 +20,23 @@ Get Prompt Babbler running locally in anonymous single-user mode using .NET Aspi
 
 ## Prerequisites
 
-### .NET SDK 10.0
+### .NET SDK and runtime
 
-Install the [.NET SDK 10.0.100+](https://dotnet.microsoft.com/download/dotnet/10.0).
-Verify:
+Install the [.NET SDK 11.0.100](https://dotnet.microsoft.com/download/dotnet/11.0) selected by `prompt-babbler-service/global.json`. Also install the [.NET 10 ASP.NET Core runtime](https://dotnet.microsoft.com/download/dotnet/10.0) because the application targets `net10.0`.
+Verify from the service directory:
 
 ```bash
+cd prompt-babbler-service
 dotnet --version
-# Expected: 10.0.x
+# Expected: 11.0.100 or a compatible feature-band update
+dotnet --list-runtimes
+# Expected: Microsoft.NETCore.App 10.0.x and Microsoft.AspNetCore.App 10.0.x
+cd ..
 ```
 
 ### Aspire CLI
 
-Install the [Aspire CLI](https://aspire.dev/get-started/install-cli/) using the install script:
+Install [Aspire CLI 17.0.2 or later](https://aspire.dev/get-started/install-cli/) using the install script. The AppHost requires the CLI bundle for orchestration. Do not install the obsolete Aspire workload.
 
 On **Windows** (PowerShell):
 
@@ -52,7 +56,17 @@ Verify:
 aspire --version
 ```
 
-> **Tip:** To update an existing installation, re-run the install script.
+To update an existing installation, run `aspire update --self`. Follow any package-manager instructions that it returns.
+
+The AppHost uses Aspire 17.0.2 packages. `Aspire.Hosting.Foundry` uses the matching `17.0.2-preview.1.26615.6` package because no stable version is available.
+
+Trust the local development certificate before you run the application or emulator integration tests:
+
+```bash
+aspire certs trust
+```
+
+Accept the operating system's certificate trust prompt. Do not disable certificate checks to resolve emulator TLS errors. See [Aspire certificate configuration](https://aspire.dev/app-host/certificate-configuration/#trusting-the-development-certificate).
 
 ### Node.js and pnpm
 
@@ -148,6 +162,18 @@ The app runs in **anonymous single-user mode** — no sign-in is required. All A
 On startup, Aspire also runs a seed import step that loads 20 sample babbles from `samples/babbles/babbles.json`. The seed data is idempotent, so restarting the app updates the same records instead of creating duplicates.
 
 Open the **Aspire Dashboard** (URL shown in terminal output) to find all service endpoints.
+
+### Rebuild backend resources
+
+The AppHost uses Aspire 17's `AddDotnetProject` resource model. It does not yet support backend watch mode. After a backend edit, rebuild the affected resource:
+
+```bash
+aspire resource api rebuild
+aspire resource mcp-server rebuild
+aspire resource seed-importer rebuild
+```
+
+Run only the command for the resource that changed. Frontend Vite updates and separate test-watch commands are unchanged. See the [Aspire migration guide](https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/) for the resource model's limits.
 
 ## Seeded sample data
 
@@ -274,7 +300,7 @@ Open `Ctrl+Shift+P` → **Tasks: Run Task** for common workflows:
 | API reports an incompatible populated `babbles` vector policy | Follow [local container recovery](#recover-an-incompatible-local-babbles-container). Back up and verify documents before explicitly recreating only the affected local container. |
 | Microphone not working | Check browser permissions. Ensure no other app is using the mic. |
 | Transcription errors | Check the Aspire Dashboard for WebSocket/Speech Service errors. Verify the AIServices resource has Speech capabilities enabled and RBAC roles are assigned. |
-| `aspire run` fails | Ensure .NET 10 SDK (`dotnet --version` → `10.0.x`) and Aspire CLI (`aspire --version`) are installed. |
+| `aspire run` fails | Check the SDK selected by `prompt-babbler-service/global.json`, the .NET 10 runtimes, and Aspire CLI 17.0.2 or later. |
 | Frontend won't start | Ensure Node.js 22.x (`node --version`) and pnpm 10.x (`pnpm --version`) are installed. |
 
 ## Next steps

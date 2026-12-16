@@ -43,7 +43,8 @@ For full setup instructions including prerequisite installation, see [docs/quick
 ### Prerequisites to run Locally
 
 - An [Azure Account](https://azure.microsoft.com/free/) with **Contributor** access to allow Aspire to provision Microsoft Foundry resources for the app
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/) to orchestrate the components
+- [.NET SDK 11.0.100](https://dotnet.microsoft.com/download/dotnet/11.0), as selected by `prompt-babbler-service/global.json`, and the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for the application
+- [Aspire CLI 17.0.2 or later](https://aspire.dev/get-started/install-cli/) to orchestrate the components
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) to authenticate and allow Aspire to provision Microsoft Foundry resources in your subscription
 - Install [Docker Desktop](https://docs.docker.com/desktop/) to host Cosmos DB emulator (Windows/Linux/Mac)
 
@@ -61,6 +62,8 @@ aspire run
 ```
 
 Aspire handles all dependency installation, builds, and orchestration automatically. On first run it provisions Microsoft Foundry resources and starts a Cosmos DB emulator in Docker — this takes several minutes. Subsequent runs start quickly.
+
+The Foundry hosting integration uses a matching preview package because no stable package is available. The .NET resources use Aspire 17's `AddDotnetProject`. Backend watch mode is not supported by this resource model. After a backend edit, use `aspire resource <name> rebuild`, where `<name>` is `api`, `mcp-server`, or `seed-importer`. Frontend Vite updates are unchanged.
 
 ---
 

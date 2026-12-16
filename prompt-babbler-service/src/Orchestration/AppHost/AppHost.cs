@@ -64,7 +64,7 @@ var apiClientId = builder.Configuration["EntraAuth:ApiClientId"] ?? "";
 var spaClientId = builder.Configuration["EntraAuth:SpaClientId"] ?? "";
 var tenantId = builder.Configuration["Azure:TenantId"] ?? "";
 
-var apiService = builder.AddProject<Projects.PromptBabbler_Api>("api")
+var apiService = builder.AddDotnetProject("api", "../../Api/PromptBabbler.Api.csproj")
     .WithReference(foundry)
     .WithReference(foundryProject)
     .WithReference(chatDeployment)
@@ -88,7 +88,7 @@ var apiService = builder.AddProject<Projects.PromptBabbler_Api>("api")
 
 var mcpClientId = builder.Configuration["EntraAuth:McpClientId"] ?? string.Empty;
 
-var mcpServer = builder.AddProject<Projects.PromptBabbler_McpServer>("mcp-server")
+var mcpServer = builder.AddDotnetProject("mcp-server", "../../McpServer/PromptBabbler.McpServer.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(foundryProject)
     .WithReference(apiService)
@@ -110,7 +110,7 @@ builder.AddViteApp("frontend", "../../../../prompt-babbler-app", "dev")
 var seedDataPath = Path.GetFullPath(
     Path.Combine(GetSourceFileDirectory(), "..", "..", "..", "..", "samples", "babbles", "babbles.json"));
 
-builder.AddProject<Projects.PromptBabbler_Tools_Cli>("seed-importer")
+builder.AddDotnetProject("seed-importer", "../../Tools/Cli/PromptBabbler.Tools.Cli.csproj")
     .WithEnvironment("PROMPT_BABBLER_API_URL", apiService.GetEndpoint("http"))
     .WithEnvironment("PROMPT_BABBLER_ACCESS_CODE", builder.Configuration["AccessControl:AccessCode"] ?? string.Empty)
     .WithEnvironment("PROMPT_BABBLER_SEED_DATA_PATH", seedDataPath)
