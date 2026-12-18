@@ -30,7 +30,6 @@ infra/
 ├── abbreviations.json              # Azure resource naming abbreviations
 ├── aspire-dashboard.bicep          # Aspire Dashboard container app
 ├── bicepconfig.json                # Bicep compiler configuration
-├── cosmos-babbles-vector-container.bicep  # Babbles container with vector search config
 ├── main.bicep                      # Main deployment (subscription scope)
 ├── main.bicepparam                 # Parameters file (azd environment variables)
 ├── model-deployments.json          # AI model deployment definitions
