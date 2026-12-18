@@ -443,6 +443,7 @@ module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.2' =
             paths: [
               '/userId'
             ]
+            version: 2
             indexingPolicy: {
               indexingMode: 'consistent'
               automatic: true
