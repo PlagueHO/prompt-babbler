@@ -112,7 +112,7 @@ module rg 'br/public:avm/res/resources/resource-group:0.4.4' = {
 
 // --------- NETWORKING RESOURCES ---------
 // Virtual Network with subnets for Container Apps Environment and Private Endpoints
-module virtualNetwork 'br/public:avm/res/network/virtual-network:0.10.2' = {
+module virtualNetwork 'br/public:avm/res/network/virtual-network:0.11.0' = {
   name: 'virtual-network-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -201,7 +201,7 @@ module openAiPrivateDnsZone 'br/public:avm/res/network/private-dns-zone:0.8.1' =
 }
 
 // --------- MONITORING RESOURCES ---------
-module logAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.16.1' = {
+module logAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.16.2' = {
   name: 'log-analytics-workspace-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -339,7 +339,7 @@ module foundryRoleAssignments './core/security/role_foundry.bicep' = {
 
 // NOTE: The foundry private endpoint is deployed AFTER the foundryRoleAssignments module
 // completes to avoid a race condition where the account is still in "Accepted" state.
-module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.1' = {
+module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.2' = {
   name: 'foundry-private-endpoint-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -375,7 +375,7 @@ module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.1
 }
 
 // --------- COSMOS DB (SERVERLESS) ---------
-module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.1' = {
+module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.2' = {
   name: 'cosmos-db-account-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -438,8 +438,45 @@ module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.1' =
               '/userId'
             ]
           }
-          // babbles container is deployed separately via babblesVectorContainer module
-          // with vector search config. See: https://github.com/PlagueHO/prompt-babbler/issues/107
+          {
+            name: 'babbles'
+            paths: [
+              '/userId'
+            ]
+            indexingPolicy: {
+              indexingMode: 'consistent'
+              automatic: true
+              includedPaths: [
+                {
+                  path: '/*'
+                }
+              ]
+              excludedPaths: [
+                {
+                  path: '/"_etag"/?'
+                }
+                {
+                  path: '/contentVector/*'
+                }
+              ]
+              vectorIndexes: [
+                {
+                  path: '/contentVector'
+                  type: 'quantizedFlat'
+                }
+              ]
+            }
+            vectorEmbeddingPolicy: {
+              vectorEmbeddings: [
+                {
+                  path: '/contentVector'
+                  dataType: 'float32'
+                  distanceFunction: 'cosine'
+                  dimensions: 1536
+                }
+              ]
+            }
+          }
           {
             name: 'generated-prompts'
             paths: [
@@ -464,27 +501,8 @@ module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.1' =
   }
 }
 
-// --------- COSMOS DB BABBLES VECTOR CONTAINER ---------
-// Workaround: AVM document-db/database-account 0.19.0 does not support vectorEmbeddingPolicy
-// on containers. This standalone module deploys the babbles container with vector search config
-// using the raw ARM resource type. Remove when AVM 0.19.1 is published to MCR.
-// Tracking issue: https://github.com/PlagueHO/prompt-babbler/issues/107
-module babblesVectorContainer './cosmos-babbles-vector-container.bicep' = {
-  name: 'cosmos-babbles-vector-container-deployment-${resourceToken}'
-  scope: resourceGroup(resourceGroupName)
-  dependsOn: [
-    cosmosDbAccount
-  ]
-  params: {
-    cosmosDbAccountName: cosmosDbAccountName
-    databaseName: cosmosDbDatabaseName
-    location: location
-    tags: tags
-  }
-}
-
 // --------- CONTAINER APPS ENVIRONMENT ---------
-module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.16.0' = {
+module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.17.1' = {
   name: 'container-apps-environment-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -521,7 +539,7 @@ module aspireDashboard 'aspire-dashboard.bicep' = {
 }
 
 // --------- CONTAINER APP (API) ---------
-module containerApp 'br/public:avm/res/app/container-app:0.23.0' = {
+module containerApp 'br/public:avm/res/app/container-app:0.23.1' = {
   name: 'container-app-api-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -660,7 +678,7 @@ module containerAppCosmosDbRoles './core/security/role_cosmosdb.bicep' = {
 }
 
 // --------- CONTAINER APP (MCP SERVER) ---------
-module mcpServerContainerApp 'br/public:avm/res/app/container-app:0.23.0' = {
+module mcpServerContainerApp 'br/public:avm/res/app/container-app:0.23.1' = {
   name: 'container-app-mcp-server-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   params: {

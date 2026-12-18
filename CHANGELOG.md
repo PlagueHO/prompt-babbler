@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
+- Update Azure Verified Modules for networking, monitoring, private endpoints, Cosmos DB, Container Apps, and static web app resources.
 - Update Aspire to 17.0.2 and Foundry hosting to the matching preview package. Update the Cosmos DB client-options callback for Aspire 17.
 - Remove the installed `shadcn` CLI and its unpatched `deepmerge` dependency. Keep the existing UI components.
 - Align Vitest and its coverage package at 4.1.12, and override vulnerable `minimatch` versions with 11.0.1.
