@@ -1,5 +1,5 @@
 # GitVersion configuration for Continuous Delivery
-# Compatible with GitVersion 6.3.x
+# Compatible with GitVersion 7.0.x
 mode: ContinuousDelivery
 
 # Assembly versioning strategy

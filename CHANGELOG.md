@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Align the Continuous Delivery workflow with GitVersion `7.0.x` and GitTools Actions `v5.0.0`.
+
 ### Changed
 
 - Migrate the AppHost to explicit hosting packages and path-based .NET resources. Use explicit backend rebuilds because the new resource model does not support watch mode yet.
