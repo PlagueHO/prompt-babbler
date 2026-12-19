@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Align the Continuous Delivery workflow with GitVersion `7.0.x` and GitTools Actions `v5.0.0`.
+- Align the Continuous Delivery workflow with GitVersion `7.0.x` and GitTools Actions `v5.0.0`, using the v6 configuration format for compatibility.
 
 ### Changed
 
