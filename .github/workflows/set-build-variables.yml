@@ -31,6 +31,8 @@ jobs:
       - name: Determine Version
         id: build_version
         uses: gittools/actions/gitversion/execute@v5.0.0
+        env:
+          GITVERSION_CONFIGURATION_VERSION: v6
         with:
           configFilePath: GitVersion.yml
 
